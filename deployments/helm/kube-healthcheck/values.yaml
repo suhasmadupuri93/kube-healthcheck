@@ -1,0 +1,49 @@
+image:
+  repository: suhasmadupuri93/kube-healthcheck
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+# Empty string watches all namespaces.
+watchNamespace: ""
+
+# How often to run a check pass.
+checkInterval: 30s
+
+service:
+  type: ClusterIP
+  port: 8082
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+# RBAC: needs read access cluster-wide on pods, nodes, deployments.
+rbac:
+  create: true
+
+serviceAccount:
+  create: true
+  name: ""
+
+# ServiceMonitor for Prometheus Operator. Disabled by default.
+serviceMonitor:
+  enabled: false
+  interval: 30s
+  labels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL

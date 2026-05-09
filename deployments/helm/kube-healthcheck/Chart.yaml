@@ -1,0 +1,14 @@
+apiVersion: v2
+name: kube-healthcheck
+description: Surface unhealthy pods, nodes, and deployments. Exposes Prometheus metrics.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - kubernetes
+  - monitoring
+  - health
+  - prometheus
+maintainers:
+  - name: Suhas Madupuri
+    email: msuhas850@gmail.com
